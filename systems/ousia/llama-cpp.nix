@@ -5,19 +5,18 @@
   ...
 }:
 (pkgs.llama-cpp.override {
-  stdenv = pkgs.ccacheStdenv;
   cudaSupport = true;
   rocmSupport = true;
   rocmGpuTargets = [ "gfx1100" ];
   blasSupport = true;
 }).overrideAttrs
   (oldAttrs: rec {
-    version = "12444";
+    version = "12815";
     src = pkgs.fetchFromGitHub {
       owner = "ggml-org";
       repo = "llama.cpp";
       tag = "b${version}";
-      hash = "sha256-S4iGCJHAiiy5TFeC9IHDO56HLvFhnAOVb0E9TC0nQZY=";
+      hash = "sha256-8KLACn0QXUAndRjKPVAm5Fq8yACWRwHRZehK7NLyIKQ=";
       leaveDotGit = true;
       postFetch = ''
         git -C "$out" rev-parse --short HEAD > $out/COMMIT
@@ -26,7 +25,8 @@
     };
     # Disable tests for now.
     doCheck = false;
-    npmDepsHash = "sha256-0OJIueUN5oD/V2NtVcXTiRW59u2tJIG3OxW8aJ8JDBY=";
+    npmRoot = "ui/lib/ui";
+    npmDepsHash = "sha256-lKvSNPTG1Mh0Z+zC4yKhS/spZH+oz4BnznwhCqhrREE=";
     # Heterogeneous (CUDA + ROCm) tensor-parallel AllReduce: drive the
     # foreign rank through its own backend API instead of raw CUDA calls.
     # The second patch lets a shared MTP head borrow token_embd/output from the
@@ -44,13 +44,25 @@
       CCACHE_COMPRESS = 1;
       CCACHE_DIR = config.programs.ccache.cacheDir;
       CCACHE_UMASK = "007";
-      CCACHE_SLOPPINESS = "random_seed";
+      CCACHE_SLOPPINESS = "random_seed,time_macros";
     };
     nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [
       pkgs.ccache
     ];
     cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
-      (lib.cmakeBool "GGML_CCACHE" true)
+      (lib.cmakeBool "GGML_CCACHE" false)
       (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+      (lib.cmakeFeature "CMAKE_C_COMPILER_LAUNCHER" "ccache")
+      (lib.cmakeFeature "CMAKE_CXX_COMPILER_LAUNCHER" "ccache")
+      (lib.cmakeFeature "CMAKE_CUDA_COMPILER_LAUNCHER" "ccache")
+      (lib.cmakeFeature "CMAKE_HIP_COMPILER_LAUNCHER" "ccache")
     ];
+    # TODO: remove when nixos-unstable updates llama.cpp to v0.1.0.
+    buildInputs = oldAttrs.buildInputs ++ [
+      pkgs.cudaPackages.cuda_nvml_dev
+    ];
+    preConfigure = ''
+      substituteInPlace ui/lib/ui/package.json --replace-fail " && publint" ""
+      ${oldAttrs.preConfigure or ""}
+    '';
   })
