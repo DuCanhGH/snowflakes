@@ -83,23 +83,21 @@
      e_norm = ggml_repeat_4d(ctx0, ggml_reshape_3d(ctx0, e_norm, n_embd, 1, n_tokens), n_embd, hc, n_tokens, 1);
      cb(e_norm, "mtp_enorm", il);
  
-@@ -662,7 +675,18 @@
+@@ -673,7 +673,16 @@
      cb(cur, "result_norm", -1);
      res->t_embd = cur;
  
--    cur = build_lora_mm(model.output, cur, model.output_s);
-+    ggml_tensor * output   = model.output;
-+    ggml_tensor * output_s = model.output_s;
+-    cur = build_lora_mm(model.output, cur);
++    ggml_tensor * output = model.output;
 +    if (output == nullptr) {
 +        // shared MTP head: the LM head comes from the target model
 +        GGML_ASSERT(cparams.ctx_other != nullptr);
 +        const auto * model_other = llama_get_model(cparams.ctx_other);
 +
 +        GGML_ASSERT(model_other->output != nullptr && "qwen4exp MTP requires an output projection (own or from the target model)");
-+        output   = model_other->output;
-+        output_s = model_other->output_s;
++        output = model_other->output;
 +    }
-+    cur = build_lora_mm(output, cur, output_s);
++    cur = build_lora_mm(output, cur);
      cb(cur, "result_output", -1);
      res->t_logits = cur;
  }

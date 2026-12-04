@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.programs.pi-coding-agent;
+  llama-misc = pkgs.callPackage ../llama.nix { };
   pi-extensions = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "pi-extensions";
     version = "0.0.1";
@@ -49,10 +50,7 @@ in
     };
   };
   home.file.".pi/agent/mcp.json" = lib.mkIf cfg.enable {
-    text = builtins.toJSON {
-      mcpServers.svelte.url = "https://mcp.svelte.dev/mcp";
-      mcpServers.exa.url = "https://mcp.exa.ai/mcp";
-    };
+    source = llama-misc.mcp;
   };
   home.file.".pi/agent/extensions/sandbox.json" = lib.mkIf cfg.enable {
     text = builtins.toJSON {

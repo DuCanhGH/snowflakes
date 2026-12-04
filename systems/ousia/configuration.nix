@@ -9,8 +9,9 @@
   ...
 }:
 let
-  llama-cpp = pkgs.callPackage ./llama-cpp.nix { inherit config; };
-  llama-models = pkgs.callPackage ./llama-models.nix { };
+  llama-cpp = pkgs.callPackage ./llama-cpp/package.nix { inherit config; };
+  llama-models = pkgs.callPackage ./llama-cpp/models { };
+  llama-misc = pkgs.callPackage ../../modules/nixos/llama.nix { };
 in
 {
   imports = [
@@ -98,6 +99,8 @@ in
     enable = true;
     package = llama-cpp;
     settings.cors-origins = "localhost";
+    settings.ui-mcp-proxy = true;
+    settings.mcp-servers-config = llama-misc.mcp;
     settings.models-max = 1;
     settings.models-preset =
       (pkgs.formats.ini { }).generate "models-preset.ini"
@@ -114,28 +117,9 @@ in
       enable = true;
       package = inputs.nixpkgs-copors.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
     };
-    programs.pi-coding-agent = with llama-models; {
+    programs.pi-coding-agent = {
       enable = true;
-      models.providers."llama.cpp".models = mkPiModels {
-        "Qwen/Qwen3.8-27B" = qwen-pi-params // {
-          name = "Qwen3.8-27B (local, Q6_K)";
-        };
-        "Qwen/Qwen3.8-27B-Vision" = qwen-pi-params // {
-          name = "Qwen3.8-27B (local, Q6_K, offloaded vision)";
-        };
-        "Qwen/Qwen3.8-Flash-Next" = qwen-pi-params // {
-          name = "Qwen3.8-Flash-Next (local, IQ3_XXS, no vision)";
-        };
-        "Qwen/Qwen3.8-Flash-Next-GSQ-RCO" = qwen-pi-params // {
-          name = "Qwen3.8-Flash-Next (local, IQ3_XXS, GSQ-RCO, no vision)";
-        };
-        "Qwen/Qwen3.8-Flash-Next-Coder" = qwen-pi-params // {
-          name = "Qwen3.8-Flash-Next (local, Coder)";
-        };
-        "Qwen/Qwen3.8-Flash-Next-Coder-Vision" = qwen-pi-params // {
-          name = "Qwen3.8-Flash-Next (local, Coder, offloaded vision)";
-        };
-      };
+      models.providers."llama.cpp".models = llama-models.pi;
     };
   };
 
