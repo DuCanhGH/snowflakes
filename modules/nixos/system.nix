@@ -8,7 +8,7 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages =
-    (import ../shared/packages.nix { inherit pkgs; })
+    (pkgs.callPackage ../shared/packages.nix { inherit inputs; })
     ++ (with pkgs; [
       chromium
       sbctl
@@ -65,11 +65,7 @@
   };
 
   nixpkgs.overlays = [
-    (import ./overlays/homa.nix { })
-    (import ./overlays/repos.nix { inherit inputs; })
-    (import ./overlays/ccache.nix { inherit config; })
-    (import ./overlays/rstudio.nix { inherit inputs; })
-    (import ./overlays/aero.nix { })
+    (import ./overlays.nix { inherit config inputs; })
   ];
 
   nix = {

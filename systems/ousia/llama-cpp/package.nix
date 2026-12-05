@@ -11,12 +11,12 @@
   blasSupport = true;
 }).overrideAttrs
   (oldAttrs: rec {
-    version = "12973";
+    version = "13004";
     src = pkgs.fetchFromGitHub {
       owner = "ggml-org";
       repo = "llama.cpp";
       tag = "b${version}";
-      hash = "sha256-WHVkHlen1I2z/deHtCYQjuSizuT8tlBtOriuwWh2g5w=";
+      hash = "sha256-v8pH2pkhxK5y8HaqtTERF+a0jkjFDG3WUM7t1XZJ9yo=";
     };
     # Disable tests for now.
     doCheck = false;

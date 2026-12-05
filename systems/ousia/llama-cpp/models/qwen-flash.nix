@@ -171,4 +171,18 @@ in
       mmdev = "CUDA0";
     };
   };
+  pi = {
+    "Qwen/Qwen3.8-Flash-Next" = common.qwen-pi-params // {
+      name = "Qwen3.8-Flash-Next (IQ3_XXS, no vision)";
+    };
+    "Qwen/Qwen3.8-Flash-Next-GSQ-RCO" = common.qwen-pi-params // {
+      name = "Qwen3.8-Flash-Next (IQ3_XXS, GSQ-RCO, no vision)";
+    };
+    "Qwen/Qwen3.8-Flash-Next-Coder" = common.qwen-pi-params // {
+      name = "Qwen3.8-Flash-Next (Coder)";
+    };
+    "Qwen/Qwen3.8-Flash-Next-Coder-Vision" = common.qwen-pi-params // {
+      name = "Qwen3.8-Flash-Next (Coder, offloaded vision)";
+    };
+  };
 }

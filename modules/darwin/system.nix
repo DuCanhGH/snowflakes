@@ -6,7 +6,9 @@
 }:
 {
   environment.systemPackages =
-    (import ../shared/packages.nix { inherit pkgs; })
+    (pkgs.callPackage ../shared/packages.nix {
+      inherit inputs;
+    })
     ++ (with pkgs; [
       firefox-unwrapped
       gnupg

@@ -10,4 +10,19 @@
     repeat-penalty = 1.0;
     reasoning-preserve = true;
   };
+  qwen-pi-params = {
+    input = [
+      "text"
+      "image"
+    ];
+    reasoning = true;
+    thinkingLevelMap = {
+      xhigh = "xhigh";
+      high = "high";
+      medium = "medium";
+      low = "low";
+      minimal = null;
+      max = null;
+    };
+  };
 }

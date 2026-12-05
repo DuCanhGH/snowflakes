@@ -282,6 +282,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-disco": {
+      "locked": {
+        "lastModified": 1796451717,
+        "narHash": "sha256-dhsPGaFbqvJ/FRrJk28L+bfZx2s6CraDiHTPU2nr+co=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8c8c451f7d1ba02f73c497700e03c04d569d1d3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8c8c451f7d1ba02f73c497700e03c04d569d1d3e",
+        "type": "github"
+      }
+    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -411,6 +427,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "nixpkgs-copors": "nixpkgs-copors",
+        "nixpkgs-disco": "nixpkgs-disco",
         "nvf": "nvf",
         "pi-extensions": "pi-extensions",
         "plasma-manager": "plasma-manager",

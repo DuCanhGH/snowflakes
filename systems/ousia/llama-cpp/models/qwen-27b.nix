@@ -51,4 +51,12 @@ in
       mmdev = "ROCm0";
     };
   };
+  pi = {
+    "Qwen/Qwen3.8-27B" = common.qwen-pi-params // {
+      name = "Qwen3.8-27B (Q6_K)";
+    };
+    "Qwen/Qwen3.8-27B-Vision" = common.qwen-pi-params // {
+      name = "Qwen3.8-27B (Q6_K, offloaded vision)";
+    };
+  };
 }
