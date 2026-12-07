@@ -6,11 +6,13 @@
   pkgs,
   lib,
   config,
+  repoPath,
   ...
 }:
 let
   llama-cpp = pkgs.homa.callPackage ./llama-cpp/package.nix { };
   llama-models = pkgs.homa.callPackage ./llama-cpp/models { };
+  llama-misc = pkgs.homa.callPackage "${repoPath}/modules/nixos/llama.nix" { };
 in
 {
   imports = [
@@ -73,6 +75,10 @@ in
   services.llama-cpp = {
     enable = true;
     package = llama-cpp;
+    settings.cors-origins = "localhost";
+    settings.ui-mcp-proxy = true;
+    settings.mcp-servers-config = llama-misc.mcp;
+    settings.models-max = 1;
     settings.models-preset =
       (pkgs.formats.ini { }).generate "models-preset.ini"
         llama-models.models-preset;
