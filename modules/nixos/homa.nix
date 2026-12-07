@@ -1,4 +1,10 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  specialArgs,
+  ...
+}:
 let
   fetchFromHuggingFace =
     {
@@ -22,6 +28,7 @@ let
 in
 {
   inherit fetchFromHuggingFace;
+  callPackage = lib.callPackageWith (pkgs // specialArgs // { inherit config; });
   fetchHuggingFaceModel =
     {
       repo,

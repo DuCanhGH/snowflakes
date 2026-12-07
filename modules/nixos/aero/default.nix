@@ -5,8 +5,8 @@
   ...
 }:
 let
-  libplasma = pkgs.callPackage ./kde/libplasma.nix { };
-  plasmashell = pkgs.callPackage ./kde/plasmashell.nix {
+  libplasma = pkgs.homa.callPackage ./kde/libplasma.nix { };
+  plasmashell = pkgs.homa.callPackage ./kde/plasmashell.nix {
     inherit libplasma;
   };
   common-cmake-flags = ([
@@ -65,60 +65,60 @@ let
         buildInputs = defaultBuild ++ buildInputs;
       };
   };
-  aero = pkgs.callPackage ./plasma/aerothemeplasma.nix {
+  aero = pkgs.homa.callPackage ./plasma/aerothemeplasma.nix {
     inherit mkAeroDerivation plasmashell;
   };
-  smod = pkgs.callPackage ./kde/smod.nix {
+  smod = pkgs.homa.callPackage ./kde/smod.nix {
     inherit mkAeroDerivation aero;
   };
 in
 {
   inherit smod libplasma plasmashell;
   aerothemeplasma = aero;
-  components = pkgs.callPackage ./kde/aero.nix {
+  components = pkgs.homa.callPackage ./kde/aero.nix {
     inherit mkAeroDerivation;
   };
-  desktopcontainment = pkgs.callPackage ./plasma/desktopcontainment.nix {
+  desktopcontainment = pkgs.homa.callPackage ./plasma/desktopcontainment.nix {
     inherit mkAeroDerivation aero;
   };
-  fonts = pkgs.callPackage ./misc/fonts.nix { };
-  icons = pkgs.callPackage ./misc/icons.nix {
+  fonts = pkgs.homa.callPackage ./misc/fonts.nix { };
+  icons = pkgs.homa.callPackage ./misc/icons.nix {
     inherit mkAeroDerivation;
   };
-  kcmloader = pkgs.callPackage ./misc/kcmloader.nix {
+  kcmloader = pkgs.homa.callPackage ./misc/kcmloader.nix {
     inherit mkAeroDerivation aero;
   };
-  kwin = pkgs.callPackage ./kde/kwin.nix {
+  kwin = pkgs.homa.callPackage ./kde/kwin.nix {
     inherit mkAeroDerivation;
   };
-  libshowdesktop = pkgs.callPackage ./kde/libshowdesktop.nix {
+  libshowdesktop = pkgs.homa.callPackage ./kde/libshowdesktop.nix {
     inherit mkAeroDerivation;
   };
-  libtaskmanager = pkgs.callPackage ./kde/libtaskmanager.nix {
+  libtaskmanager = pkgs.homa.callPackage ./kde/libtaskmanager.nix {
     inherit mkAeroDerivation;
   };
-  notifications = pkgs.callPackage ./plasma/notifications.nix {
+  notifications = pkgs.homa.callPackage ./plasma/notifications.nix {
     inherit mkAeroDerivation aero;
   };
-  plasma-video-wallpaper = pkgs.callPackage ./plasma/plasma-video-wallpaper.nix {
+  plasma-video-wallpaper = pkgs.homa.callPackage ./plasma/plasma-video-wallpaper.nix {
     inherit mkAeroDerivation;
   };
-  sevenstart = pkgs.callPackage ./plasma/sevenstart.nix {
+  sevenstart = pkgs.homa.callPackage ./plasma/sevenstart.nix {
     inherit mkAeroDerivation aero;
   };
-  seventasks = pkgs.callPackage ./plasma/seventasks.nix {
+  seventasks = pkgs.homa.callPackage ./plasma/seventasks.nix {
     inherit mkAeroDerivation aero;
   };
-  smodglow = pkgs.callPackage ./kde/smodglow.nix {
+  smodglow = pkgs.homa.callPackage ./kde/smodglow.nix {
     inherit mkAeroDerivation smod;
   };
-  sounds = pkgs.callPackage ./misc/sounds.nix {
+  sounds = pkgs.homa.callPackage ./misc/sounds.nix {
     inherit mkAeroDerivation;
   };
-  systemtray = pkgs.callPackage ./plasma/systemtray.nix {
+  systemtray = pkgs.homa.callPackage ./plasma/systemtray.nix {
     inherit mkAeroDerivation aero;
   };
-  uac-polkit-agent = pkgs.callPackage ./kde/uac-polkit-agent.nix {
+  uac-polkit-agent = pkgs.homa.callPackage ./kde/uac-polkit-agent.nix {
     inherit mkAeroDerivation;
   };
 }

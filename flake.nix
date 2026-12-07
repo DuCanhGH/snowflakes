@@ -75,6 +75,7 @@
   };
   outputs =
     inputs@{
+      self,
       nixpkgs,
       nix-darwin,
       home-manager,
@@ -84,7 +85,10 @@
       ...
     }:
     let
-      specialArgs = { inherit inputs; };
+      specialArgs = {
+        inherit inputs;
+        repoPath = self.outPath;
+      };
       home-manager-options = {
         home-manager.extraSpecialArgs = specialArgs;
         home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];

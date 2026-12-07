@@ -6,7 +6,7 @@
   ...
 }:
 let
-  plymouth-vista = pkgs.callPackage ./misc/plymouth.nix {
+  plymouth-vista = pkgs.homa.callPackage ./misc/plymouth.nix {
     inherit (pkgs) aero;
   };
   cfg = config.services.aero;

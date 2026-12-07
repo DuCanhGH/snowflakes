@@ -9,9 +9,9 @@
   ...
 }:
 let
-  llama-cpp = pkgs.callPackage ./llama-cpp/package.nix { inherit config; };
-  llama-models = pkgs.callPackage ./llama-cpp/models { };
-  llama-misc = pkgs.callPackage ../../modules/nixos/llama.nix { };
+  llama-cpp = pkgs.homa.callPackage ./llama-cpp/package.nix { };
+  llama-models = pkgs.homa.callPackage ./llama-cpp/models { };
+  llama-misc = pkgs.homa.callPackage ../../modules/nixos/llama.nix { };
 in
 {
   imports = [
@@ -57,6 +57,8 @@ in
   programs.davinci.enable = true;
 
   programs.rstudio.enable = true;
+
+  nixpkgs.config.cudaCapabilities = [ "12.0" ];
 
   systemd.services.llama-cpp = {
     environment = {

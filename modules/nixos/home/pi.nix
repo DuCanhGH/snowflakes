@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.programs.pi-coding-agent;
-  llama-misc = pkgs.callPackage ../llama.nix { };
+  llama-misc = pkgs.homa.callPackage ../llama.nix { };
   pi-extensions = pkgs.stdenv.mkDerivation (finalAttrs: {
     pname = "pi-extensions";
     version = "0.0.1";

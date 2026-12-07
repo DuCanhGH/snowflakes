@@ -7,9 +7,7 @@
 let
   agenix-public-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDX9GXpxfnALHa8pO7G/FPJp+rHACXzaG6HQ11lOk+2/ ngoducanh2912@gmail.com";
   ssh-public-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5fRr8pqUXd9sVUgz4PBaiZN5h9tRHW0862zNYz1OiT 75556609+DuCanhGH@users.noreply.github.com";
-  neovim = pkgs.callPackage ../modules/neovim {
-    inherit inputs;
-  };
+  neovim = pkgs.homa.callPackage ../modules/neovim { };
 in
 {
   imports = [

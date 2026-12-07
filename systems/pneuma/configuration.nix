@@ -2,14 +2,15 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
+  inputs,
   pkgs,
-  config,
   lib,
+  config,
   ...
 }:
 let
-  llama-cpp = pkgs.llama-cpp.override { cudaSupport = true; };
-  llama-models = pkgs.callPackage ./llama-models.nix { };
+  llama-cpp = pkgs.homa.callPackage ./llama-cpp/package.nix { };
+  llama-models = pkgs.homa.callPackage ./llama-cpp/models { };
 in
 {
   imports = [
@@ -49,6 +50,8 @@ in
 
   environment.systemPackages = [ llama-cpp ];
 
+  nixpkgs.config.cudaCapabilities = [ "8.9" ];
+
   services.aero = {
     plymouth.delay = 5;
     video-wallpaper.enable = true;
@@ -76,13 +79,13 @@ in
   };
 
   home-manager.users.ducanh = {
-    programs.pi-coding-agent = with llama-models; {
+    programs.opencode = {
       enable = true;
-      models.providers."llama.cpp".models = mkPiModels {
-        "Qwen/Qwen3.6-35B-A3B" = qwen-pi-params // {
-          name = "Qwen3.6-35B-A3B (local)";
-        };
-      };
+      package = inputs.nixpkgs-copors.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
+    };
+    programs.pi-coding-agent = {
+      enable = true;
+      models.providers."llama.cpp".models = llama-models.pi;
     };
   };
 

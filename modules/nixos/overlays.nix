@@ -1,4 +1,8 @@
-{ config, inputs }:
+{
+  config,
+  inputs,
+  specialArgs,
+}:
 final: prev:
 let
   pkgs-disco = import inputs.nixpkgs-disco {
@@ -33,7 +37,7 @@ in
     '';
   };
   discord = pkgs-disco.discord;
-  homa = prev.callPackage ./homa.nix { };
+  homa = prev.callPackage ./homa.nix { inherit config specialArgs; };
   repos = {
     inherit (inputs)
       aerothemeplasma

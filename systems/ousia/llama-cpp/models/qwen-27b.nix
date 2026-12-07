@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  common = pkgs.callPackage ./common.nix { };
+  common = pkgs.homa.callPackage ./common.nix { };
   model = pkgs.homa.fetchHuggingFaceModel {
     repo = "unsloth/Qwen3.8-27B-GGUF";
     version = "ce331efc48d5722b4b8041f72793e530eae18d9b";

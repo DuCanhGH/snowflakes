@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  specialArgs,
   ...
 }:
 {
@@ -59,13 +60,10 @@
     Defaults    env_keep+=SSH_AUTH_SOCK
   '';
 
-  nixpkgs.config = {
-    allowUnfree = true;
-    cudaCapabilities = [ "12.0" ];
-  };
+  nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
-    (import ./overlays.nix { inherit config inputs; })
+    (import ./overlays.nix { inherit config inputs specialArgs; })
   ];
 
   nix = {
