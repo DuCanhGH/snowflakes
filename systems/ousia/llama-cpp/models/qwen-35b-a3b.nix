@@ -3,14 +3,15 @@ let
   common = pkgs.homa.callPackage ./common.nix { };
   model = pkgs.homa.fetchHuggingFaceModel {
     repo = "unsloth/Qwen4-35B-A3B-GGUF";
-    version = "baa46a43ed24a6d0a8f058087cab2cae7f4e84cd";
+    version = "400b9113d44de8dfb8541a690aebbeaf8f597d3b";
     files = [
       {
         file = "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
-        hash = "sha256-xwzjkcGmu0ZIN+UsXFZIKSy0i3qzj7AbIjjtBna5fLg=";
+        hash = "sha256-339pnbkvSVDsggyJkl60DZEupqTD8DiGELN//oqUIeY=";
       }
       {
         file = "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
+        version = "baa46a43ed24a6d0a8f058087cab2cae7f4e84cd";
         hash = "sha256-DW/a4r8G2z3AJ1zDB/FHsrT3TQwUBvInE6buRc5OMew=";
       }
       {
