@@ -37,9 +37,12 @@
           "CommandTitlebarWheel" = "Nothing";
         };
         "kwinrc"."Outline"."QmlPath" = "aeroshell/outline/plasma/outline.qml";
+        "kwinrc"."Effect-aerosquash"."Duration" = 220;
+        "kwinrc"."Effect-glide"."Duration" = 220;
         "kwinrc"."Plugins" = {
           "aeroglassblurEnabled" = true;
           "aeroglideEnabled" = true;
+          "aerosquashEnabled" = true;
           "backgroundcontrastEnabled" = false;
           "blurEnabled" = false;
           "desaturateUnresponsiveAppsEnabled" = true;
@@ -63,7 +66,8 @@
           "smodpeekeffectEnabled" = true;
           "smodpeekscriptEnabled" = true;
           "smodsnapEnabled" = true;
-          "squashEnabled" = true;
+          "squashEnabled" = false;
+          "squashaeroEnabled" = false;
           "startupfeedbackEnabled" = true;
           "windowapertureEnabled" = false;
         };
