@@ -84,6 +84,12 @@ in
         llama-models.models-preset;
   };
 
+  services.udev.extraHwdb = ''
+    evdev:input:b0003v0B05p19B6e0110*
+      KEYBOARD_KEY_700e2=space
+      KEYBOARD_KEY_7002c=leftalt
+  '';
+
   home-manager.users.ducanh = {
     programs.opencode = {
       enable = true;
