@@ -91,10 +91,7 @@ in
   '';
 
   home-manager.users.ducanh = {
-    programs.opencode = {
-      enable = true;
-      package = inputs.nixpkgs-copors.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
-    };
+    programs.opencode.enable = true;
     programs.pi-coding-agent = {
       enable = true;
       models.providers."llama.cpp".models = llama-models.pi;

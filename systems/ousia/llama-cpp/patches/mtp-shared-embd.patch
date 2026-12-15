@@ -1,6 +1,6 @@
 --- a/common/speculative.cpp
 +++ b/common/speculative.cpp
-@@ -1613,7 +1613,12 @@
+@@ -2047,7 +2047,12 @@
              }
          }
  
@@ -16,7 +16,7 @@
          llama_set_embeddings_nextn(ctx_tgt, true, /*masked*/ is_mem_shared);
 --- a/src/models/qwen4exp.cpp
 +++ b/src/models/qwen4exp.cpp
-@@ -182,7 +182,8 @@
+@@ -185,7 +185,8 @@
      const int trunk_flags = nf.trunk;
      const int mtp_flags   = nf.mtp;
  
@@ -26,18 +26,18 @@
  
      // there is no output_norm: the final hyper-connection mixer carries it
      // the gammas load as [n_embd, hc] so the grouped norm multiplies them without a graph reshape
-@@ -191,7 +192,7 @@
-     hc_head_up   = create_tensor(tn(LLM_TENSOR_HC_HEAD_UP,   "weight"), { hc_lr, hc_dim }, trunk_flags);
+@@ -195,7 +196,7 @@
  
-     output = create_tensor(tn(LLM_TENSOR_OUTPUT, "weight"), { n_embd, n_vocab }, TENSOR_NOT_REQUIRED);
--    if (output == NULL) {
-+    if (output == NULL && tok_embd != NULL) {
-         output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
+     if (has_lm_head()) {
+         output = create_tensor(tn(LLM_TENSOR_OUTPUT, "weight"), { n_embd, n_vocab }, TENSOR_NOT_REQUIRED);
+-        if (output == NULL) {
++        if (output == NULL && tok_embd != NULL) {
+             output = create_tensor(tn(LLM_TENSOR_TOKEN_EMBD, "weight"), { n_embd, n_vocab }, TENSOR_DUPLICATED);
+         }
      }
+@@ -618,13 +619,23 @@
  
-@@ -600,13 +601,23 @@
-     ggml_set_input(inp->h);
-     ggml_set_name(inp->h, "mtp_h_input");
+     inp->h = build_inp_embd_state(inp.get(), hparams.n_embd_out());
  
 -    ggml_tensor * tok_embd;
 +    ggml_tensor * tok_embd = model.tok_embd;
@@ -63,7 +63,7 @@
  
      ggml_tensor * h = inp->h;
  
-@@ -619,7 +630,9 @@
+@@ -637,7 +648,9 @@
      ggml_build_forward_expand(gf, inp_hyb->get_recr()->s_copy);
  
      llm_graph_input_kpool * inp_kpool = nullptr;
@@ -74,8 +74,8 @@
          GGML_ASSERT(mctx_hyb->get_idx()->get_n_kv() == mctx_hyb->get_attn()->get_n_kv() &&
                  "the indexer cache must track the attention cache cell for cell");
          inp_kpool = build_inp_kpool(mctx_hyb);
-@@ -631,7 +644,7 @@
-     ggml_tensor * h_norm = build_norm(ggml_reshape_3d(ctx0, h, n_embd, hc, n_tokens), layer.nextn.hnorm, nullptr, LLM_NORM_RMS, il);
+@@ -650,7 +663,7 @@
+     h_norm = ggml_reshape_3d(ctx0, h_norm, n_embd, hc, n_tokens);
      cb(h_norm, "mtp_hnorm", il);
  
 -    ggml_tensor * e_norm = build_norm(tok_embd, layer.nextn.enorm, nullptr, LLM_NORM_RMS, il);
@@ -83,7 +83,7 @@
      e_norm = ggml_repeat_4d(ctx0, ggml_reshape_3d(ctx0, e_norm, n_embd, 1, n_tokens), n_embd, hc, n_tokens, 1);
      cb(e_norm, "mtp_enorm", il);
  
-@@ -673,7 +673,16 @@
+@@ -684,7 +697,16 @@
      cb(cur, "result_norm", -1);
      res->t_embd = cur;
  
@@ -103,12 +103,19 @@
  }
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -253,7 +253,7 @@
+@@ -250,6 +250,15 @@
          cparams.ctx_other = params.ctx_other;
      }
  
--    if (model.arch == LLM_ARCH_EAGLE3 || model.arch == LLM_ARCH_DFLASH) {
-+    if (model.arch == LLM_ARCH_EAGLE3 || model.arch == LLM_ARCH_DFLASH || model.arch == LLM_ARCH_QWEN4EXP) {
++    // a qwen4exp MTP head can borrow token_embd/output from the target through ctx_other,
++    // but unlike EAGLE3/DFlash it reads no target layer features
++    if (model.arch == LLM_ARCH_QWEN4EXP && (model.tok_embd == nullptr || model.output == nullptr)) {
++        if (params.ctx_other == nullptr) {
++            throw std::runtime_error(model.arch_name() + " requires ctx_other to be set (this warning is normal during memory fitting)");
++        }
++        cparams.ctx_other = params.ctx_other;
++    }
++
+     if (model.arch == LLM_ARCH_EAGLE3 || model.arch == LLM_ARCH_DFLASH) {
          if (model.tok_embd == nullptr || model.output == nullptr) {
              if (params.ctx_other == nullptr) {
-                 throw std::runtime_error(model.arch_name() + " requires ctx_other to be set (this warning is normal during memory fitting)");

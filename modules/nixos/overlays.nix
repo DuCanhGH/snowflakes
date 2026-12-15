@@ -4,12 +4,6 @@
   specialArgs,
 }:
 final: prev:
-let
-  pkgs-disco = import inputs.nixpkgs-disco {
-    system = prev.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
-in
 {
   aero = prev.callPackage ./aero { };
   ccacheWrapper = prev.ccacheWrapper.override {
@@ -36,7 +30,6 @@ in
       fi
     '';
   };
-  discord = pkgs-disco.discord;
   homa = prev.callPackage ./homa.nix { inherit config specialArgs; };
   repos = {
     inherit (inputs)
@@ -65,5 +58,4 @@ in
       hash = "sha256-z73owMl2+mAQJKGgjuJAmPIYOYuoVug0nWZ3WqWY0DY=";
     };
   };
-  rstudio = inputs.nixpkgs-copors.legacyPackages.${prev.stdenv.hostPlatform.system}.rstudio;
 }

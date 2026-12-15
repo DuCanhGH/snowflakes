@@ -6,27 +6,27 @@
 }:
 args@{
   extraPatches ? [ ],
-  extraCMakeFlags ? [ ],
+  extraCmakeFlags ? [ ],
   ...
 }:
 (pkgs.llama-cpp.override (
   builtins.removeAttrs args [
     "extraPatches"
-    "extraCMakeFlags"
+    "extraCmakeFlags"
   ]
 )).overrideAttrs
   (
     finalAttrs: oldAttrs: {
-      version = "13045";
+      version = "13304";
       src = pkgs.fetchFromGitHub {
         owner = "ggml-org";
         repo = "llama.cpp";
         tag = "b${finalAttrs.version}";
-        hash = "sha256-Fj6T5YKJJeyg0fmXnmOSZSqSbtHjuP4rfuPprV+15W8=";
+        hash = "sha256-NVCsKQJSiOmiVCId1alvcTSFD3Zd7K30Ohj0AMptsdo=";
       };
       doCheck = false;
       npmRoot = "ui/apps/chat";
-      npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+      npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
       patches = (oldAttrs.patches or [ ]) ++ extraPatches;
       env = (oldAttrs.env or { }) // {
         CCACHE_COMPRESS = "1";
@@ -47,6 +47,6 @@ args@{
           (lib.cmakeFeature "CMAKE_CUDA_COMPILER_LAUNCHER" "ccache")
           (lib.cmakeFeature "CMAKE_HIP_COMPILER_LAUNCHER" "ccache")
         ]
-        ++ extraCMakeFlags;
+        ++ extraCmakeFlags;
     }
   )
