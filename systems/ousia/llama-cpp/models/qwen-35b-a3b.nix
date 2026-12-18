@@ -23,7 +23,6 @@ let
   params = common.qwen-thinking-params // {
     mmproj = "${model}/mmproj-BF16.gguf";
     ncmoe = 0;
-    ot = "per_layer_token_embd\\.weight=CPU";
     lm = "none";
     lzm = "on";
     ag = true;
@@ -48,12 +47,13 @@ in
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       ple = "${model}/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
       no-mmproj-offload = true;
-      c = 307200;
+      c = 316928;
       ctk = "f16";
       ctv = "f16";
-      ub = 256;
+      ub = 1200;
       spec-draft-n-ubatch = 16;
       ts = "2.7,1";
+      ot = "blk\\.23\\.ffn_gate_exps\\.weight=CUDA0";
     };
     "Qwen/Qwen4-35B-A3B-Vision" = params // {
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
@@ -61,10 +61,11 @@ in
       c = 278528;
       ctk = "f16";
       ctv = "f16";
-      ub = 256;
+      ub = 1408;
       spec-draft-n-ubatch = 16;
       np = 1;
       ts = "2.7,1";
+      ot = "blk\\.23\\.ffn_gate_exps\\.weight=CUDA0,blk\\.24\\.ffn_(gate|up)_exps\\.weight=CUDA0";
       mmdev = "ROCm0";
     };
 
@@ -77,9 +78,10 @@ in
       ctv = "q8_0";
       ctkd = "q8_0";
       ctvd = "q8_0";
-      ub = 256;
+      ub = 992;
       spec-draft-n-ubatch = 16;
       ts = "2.7,1";
+      ot = "token_embd\\.weight=ROCm0,^output\\.weight=ROCm0,blk\\.24\\.ffn_(gate|up)_exps\\.weight=CUDA0";
     };
     "Qwen/Qwen4-35B-A3B-Greyhound-Vision" = params // {
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
@@ -89,10 +91,11 @@ in
       ctv = "q8_0";
       ctkd = "q8_0";
       ctvd = "q8_0";
-      ub = 256;
+      ub = 888;
       spec-draft-n-ubatch = 16;
       np = 1;
       ts = "2.7,1";
+      ot = "blk\\.16\\.ffn_gate_exps\\.weight=CUDA0,blk\\.17\\.ffn_gate_exps\\.weight=CUDA0";
       mmdev = "ROCm0";
     };
 
@@ -110,8 +113,9 @@ in
       spec-draft-n-ubatch = 16;
       np = 1;
       ts = "3.1,1";
-      moe-cache-mib = 896;
+      moe-cache-mib = 2048;
       moe-cache-cpu-share = 0;
+      ot = "blk\\.16\\.ffn_(gate|up|down)_exps\\.weight=CUDA0,blk\\.24\\.ffn_(gate|up|down)_exps\\.weight=CUDA0";
     };
     "Qwen/Qwen4-35B-A3B-Dachshund-Vision" = params // {
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
@@ -126,8 +130,9 @@ in
       spec-draft-n-ubatch = 16;
       np = 1;
       ts = "3.1,1";
-      moe-cache-mib = 896;
+      moe-cache-mib = 3140;
       moe-cache-cpu-share = 0;
+      ot = "blk\\.24\\.ffn_.*_exps\\.weight=CUDA0,blk\\.25\\.ffn_.*_exps\\.weight=CUDA0,blk\\.26\\.ffn_(gate|up)_exps\\.weight=CUDA0,blk\\.27\\.ffn_gate_exps\\.weight=CUDA0";
       mmdev = "ROCm0";
     };
 
@@ -135,8 +140,8 @@ in
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       ple = "${model}/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
       no-mmproj-offload = true;
-      ncmoe = 24;
-      c = 950272;
+      ncmoe = 20;
+      c = 786432;
       ctk = "q8_0";
       ctv = "q8_0";
       ctkd = "q8_0";
@@ -146,14 +151,15 @@ in
       b = 512;
       ub = 256;
       ts = "6,1";
-      moe-cache-mib = 1152;
+      moe-cache-mib = 4874;
       moe-cache-cpu-share = 0.95;
+      ot = "token_embd\\.weight=CUDA0,blk\\.2[4-8]\\.ffn_.*_exps\\.weight=CUDA0,blk\\.29\\.ffn_gate_exps\\.weight=CUDA0,blk\\.30\\.ffn_gate_exps\\.weight=CUDA0";
     };
     "Qwen/Qwen4-35B-A3B-Bloodhound-Vision" = params // {
       m = "${model}/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       ple = "${model}/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
-      ncmoe = 24;
-      c = 839680;
+      ncmoe = 20;
+      c = 724992;
       ctk = "q8_0";
       ctv = "q8_0";
       ctkd = "q8_0";
@@ -163,14 +169,15 @@ in
       b = 512;
       ub = 256;
       ts = "6,1";
-      moe-cache-mib = 1152;
+      moe-cache-mib = 4968;
       moe-cache-cpu-share = 0.95;
+      ot = "token_embd\\.weight=CUDA0,blk\\.2[4-8]\\.ffn_.*_exps\\.weight=CUDA0,blk\\.29\\.ffn_(gate|up)_exps\\.weight=CUDA0,blk\\.30\\.ffn_(gate|up)_exps\\.weight=CUDA0";
       mmdev = "ROCm0";
     };
   };
   pi = {
     "Qwen/Qwen4-35B-A3B" = common.qwen-pi-params // {
-      name = "Qwen4-35B-A3B (Q4_K_XL, 307K context)";
+      name = "Qwen4-35B-A3B (Q4_K_XL, 317K context)";
     };
     "Qwen/Qwen4-35B-A3B-Vision" = common.qwen-pi-params // {
       name = "Qwen4-35B-A3B (Q4_K_XL, 278K context, offloaded vision)";
@@ -188,10 +195,10 @@ in
       name = "Qwen4-35B-A3B (Q4_K_XL, 450K context, offloaded vision)";
     };
     "Qwen/Qwen4-35B-A3B-Bloodhound" = common.qwen-pi-params // {
-      name = "Qwen4-35B-A3B (Q4_K_XL, 950K context)";
+      name = "Qwen4-35B-A3B (Q4_K_XL, 786K context)";
     };
     "Qwen/Qwen4-35B-A3B-Bloodhound-Vision" = common.qwen-pi-params // {
-      name = "Qwen4-35B-A3B (Q4_K_XL, 840K context, offloaded vision)";
+      name = "Qwen4-35B-A3B (Q4_K_XL, 725K context, offloaded vision)";
     };
   };
 }
