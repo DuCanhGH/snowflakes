@@ -3,11 +3,11 @@
     "aero-kwin": {
       "flake": false,
       "locked": {
-        "lastModified": 1796873226,
-        "narHash": "sha256-vXsAnlz56nXAp8UKVckUXhoFZXi3Y4Px14jtfmpPoN0=",
+        "lastModified": 1797644719,
+        "narHash": "sha256-/+23W5mc8lQ9dhH3+NRXKwc4nL1o/i0uui96kBMqIlc=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "f0a7e35dfeda980fdcaf0f2333071fbcb1e7cfa5",
-        "revCount": 77,
+        "rev": "a408a8861ba689c72f579e8ffafff1a3a298848b",
+        "revCount": 78,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aeroshell-kwin-components"
       },
