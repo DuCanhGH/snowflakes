@@ -17,12 +17,12 @@ args@{
 )).overrideAttrs
   (
     finalAttrs: oldAttrs: {
-      version = "13494";
+      version = "13435";
       src = pkgs.fetchFromGitHub {
         owner = "ggml-org";
         repo = "llama.cpp";
         tag = "b${finalAttrs.version}";
-        hash = "sha256-Lt0bIYPCXhpVRQcklbKRCo7PI39TA6Xj9puKFk4hkhw=";
+        hash = "sha256-KOlk51DCF6CviScJAo2WELMVSXSQ84Atc68xJu6LXuY=";
       };
       doCheck = false;
       npmRoot = "ui/apps/chat";

@@ -1,6 +1,8 @@
+diff --git a/ggml/src/ggml-cuda/fattn-common.cuh b/ggml/src/ggml-cuda/fattn-common.cuh
+index c9f212f..fb6f6c0 100644
 --- a/ggml/src/ggml-cuda/fattn-common.cuh
 +++ b/ggml/src/ggml-cuda/fattn-common.cuh
-@@ -810,7 +810,9 @@
+@@ -1449,7 +1449,9 @@ void launch_fattn(
          GGML_ASSERT(mask != nullptr);
          const int32_t n_kv_max_query = ggml_get_op_params_i32(KQV, 4);
          GGML_ASSERT(n_kv_max_query > 0);
@@ -9,11 +11,13 @@
 +        // is bounded by that and not by the full tile width.
 +        n_kv_max = std::min<int64_t>(K->ne[1], int64_t(std::min<int64_t>(Q->ne[1], ncols1))*n_kv_max_query);
  
-         n_lists = size_t((Q->ne[1] + ncols1 - 1) / ncols1) * mask->ne[3];
+         const size_t n_lists = size_t(ntiles_x) * mask->ne[3];
  
+diff --git a/ggml/src/ggml-cuda/fattn-mma-f16.cuh b/ggml/src/ggml-cuda/fattn-mma-f16.cuh
+index f2118d5..2c043df 100644
 --- a/ggml/src/ggml-cuda/fattn-mma-f16.cuh
 +++ b/ggml/src/ggml-cuda/fattn-mma-f16.cuh
-@@ -1868,7 +1868,8 @@
+@@ -1838,7 +1838,8 @@ static constexpr __host__ __device__ bool ggml_cuda_flash_attn_ext_mma_f16_may_u
      return (DKQ == 512 && DV == 512 && ncols1 == 1 && ncols2 == 8) ||
             (DKQ == 576 && DV == 512 && ncols1 == 1 && ncols2 == 16) ||
             (DKQ == 256 && DV == 256 && ncols1 == 1 && ncols2 == 8) ||
@@ -22,28 +26,25 @@
 +           (DKQ == 256 && DV == 256 && ncols1 == 4 && ncols2 == 4);
  }
  
- template<int DKQ, int DV, int ncols1, int ncols2, bool use_logit_softcap, bool bias_indexed, bool V_is_K_view, bool use_sparse, ggml_type type_K, ggml_type type_V>
+ template<int DKQ, int DV, int ncols1, int ncols2, bool use_logit_softcap, bool V_is_K_view, bool use_sparse, ggml_type type_K, ggml_type type_V>
+diff --git a/ggml/src/ggml-cuda/fattn.cu b/ggml/src/ggml-cuda/fattn.cu
+index 6e83727..ccf19ed 100644
 --- a/ggml/src/ggml-cuda/fattn.cu
 +++ b/ggml/src/ggml-cuda/fattn.cu
-@@ -312,6 +312,8 @@
-         const int64_t s31, const int64_t s33, const dim3 blocks_num, cudaStream_t stream) {
-     const ggml_cuda_kernel_launch_params launch_params(blocks_num, dim3(nthreads, 1, 1), 0, stream);
-     const auto kernel = ncols1 == 1       ? flash_attn_mask_to_sparse_indices<1, false, aligned, nthreads> :
-+                        ncols1 == 4       ? (n_queries % 4 != 0 ? flash_attn_mask_to_sparse_indices<4, true,  aligned, nthreads> :
-+                                                                 flash_attn_mask_to_sparse_indices<4, false, aligned, nthreads>) :
-                         n_queries % 8 != 0 ? flash_attn_mask_to_sparse_indices<8, true,  aligned, nthreads> :
-                                              flash_attn_mask_to_sparse_indices<8, false, aligned, nthreads>;
-     ggml_cuda_kernel_launch(kernel, launch_params,
-@@ -345,7 +347,7 @@
-     const int64_t s33 = mask->nb[3] / sizeof(half);
-     const dim3 blocks_num((n_queries + ncols1 - 1)/ncols1, mask->ne[3], 1);
+@@ -117,8 +117,10 @@ void ggml_cuda_flash_attn_ext_compact_mask(
+     const dim3 block_dim(256, 1, 1);
+     const ggml_cuda_kernel_launch_params launch_params(blocks_num, block_dim, 0, stream);
      // the last group of queries is partial only if ncols1 does not divide n_queries
 -    GGML_ASSERT(ncols1 == 1 || ncols1 == 8);
+-    const auto kernel = ncols1 == 1       ? flash_attn_mask_to_sparse_indices<1, false> :
 +    GGML_ASSERT(ncols1 == 1 || ncols1 == 4 || ncols1 == 8);
- 
-     if (mask->ne[0] % 8 == 0 && s31 % 8 == 0 && s33 % 8 == 0 && (uintptr_t) mask->data % 16 == 0) {
-         launch_mask_to_sparse_indices<true>(mask, indices, counts, n_queries, ncols1, n_kv_max, s31, s33, blocks_num, stream);
-@@ -470,13 +472,19 @@
++    const auto kernel = ncols1 == 1 ? flash_attn_mask_to_sparse_indices<1, false> :
++                        ncols1 == 4 ? (n_queries % 4 != 0 ? flash_attn_mask_to_sparse_indices<4, true>  :
++                                                            flash_attn_mask_to_sparse_indices<4, false>) :
+                         n_queries % 8 != 0 ? flash_attn_mask_to_sparse_indices<8, true>  :
+                                              flash_attn_mask_to_sparse_indices<8, false>;
+     ggml_cuda_kernel_launch(kernel, launch_params,
+@@ -149,13 +151,19 @@ bool ggml_cuda_flash_attn_ext_mma_f16_shall_use_sparse(const int cc, const ggml_
  
      const int32_t n_kv_max = ggml_get_op_params_i32(dst, 4);
  
@@ -65,7 +66,7 @@
  #endif // !defined(GGML_USE_MUSA)
  }
  
-@@ -657,10 +665,19 @@
+@@ -352,10 +360,19 @@ static void ggml_cuda_flash_attn_ext_mma_f16_switch_head_size(ggml_backend_cuda_
                  ggml_cuda_flash_attn_ext_mma_f16_switch_ncols1<192, 128,  8, type_K, type_V>(ctx, dst);
              }
          } break;
@@ -87,9 +88,9 @@
          case 320:
              // For Mistral Small 4, go straight to the ncols1 switch (ncols2=32-only build).
              GGML_ASSERT(V->ne[0] == 256);
-@@ -1133,6 +1150,12 @@
+@@ -781,6 +798,12 @@ static best_fattn_kernel ggml_cuda_get_best_fattn_kernel(const int device, const
+         return BEST_FATTN_KERNEL_MMA_F16;
      }
- #endif // GGML_USE_HIP
  
 +    // On RDNA, likewise for the QSA head dim: without this a single-query decode lands on the VEC kernel.
 +    if (amd_wmma_available(cc) && Q->ne[0] == 256 && V->ne[0] == 256 &&
@@ -99,4 +100,4 @@
 +
      // AMD MFMA needs a certain minimum batch size to outscale the tile kernel for large head sizes.
      if (amd_mfma_available(cc) && Q->ne[0] != 40 && Q->ne[0] != 72) {
-         if ((Q->ne[0] <= 64 && Q->ne[1] * ncols2 > 8)) {
+         if ((Q->ne[0] <= 64 && Q->ne[1] * gqa_ratio_eff > 8)) {

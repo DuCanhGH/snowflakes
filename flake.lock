@@ -51,11 +51,11 @@
     "aero-workspace": {
       "flake": false,
       "locked": {
-        "lastModified": 1792231992,
-        "narHash": "sha256-OZHDjT1s732wmlEeyvAjG1D+zWjz9O6lGYVhZlPfKBw=",
+        "lastModified": 1797660462,
+        "narHash": "sha256-/k0yDCBWpQ0lZk9/kVyfF6CJhzm6NILJdf1eshuXwkY=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "abb45d8d00e128e2cb85ec608161ad498abd3a20",
-        "revCount": 28,
+        "rev": "95b8b7486a6c922dba999bb10280ea7a16ecdd77",
+        "revCount": 29,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aeroshell-workspace"
       },
@@ -67,11 +67,11 @@
     "aerothemeplasma": {
       "flake": false,
       "locked": {
-        "lastModified": 1793835376,
-        "narHash": "sha256-W54HXHAbY6usjKrPdGLEd2u0PCW60LlMt9GTcy8Q83w=",
+        "lastModified": 1797664627,
+        "narHash": "sha256-brqJLX36eK4zOWwcJKQKoReWp5BogUxFqcrLDepe/RA=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "dca33d52bfbf3d5d16b7f11975e1b0ad90941760",
-        "revCount": 779,
+        "rev": "ecfbcf17c33da5b0029916dc4f0f1372ca0884ae",
+        "revCount": 780,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aerothemeplasma"
       },
