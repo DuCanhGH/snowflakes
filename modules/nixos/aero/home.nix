@@ -53,6 +53,7 @@
           "dimscreenaeroEnabled" = true;
           "fadingPopupsEnabled" = true;
           "fadingpopupsEnabled" = false;
+          "jumplistslideEnabled" = true;
           "libkwin_effect_smodsnapEnabled" = true;
           "loginEnabled" = false;
           "logoutEnabled" = false;
