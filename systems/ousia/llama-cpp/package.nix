@@ -12,9 +12,12 @@
   # Flash-Next QSA layers on RDNA3/4 via the (4, 4) MMA tile; without it those
   # layers run dense over the full KV cache on gfx1100, and decode slows down
   # linearly with context.
+  # The fourth retries hipMalloc if hipErrorOutOfMemory occurs while a
+  # delayed hipFree worker thread finishes releasing a just-freed buffer.
   extraPatches = [
     ./patches/allreduce-hetero.patch
     ./patches/mtp-shared-embd.patch
     ./patches/rdna-sparse-fa.patch
+    ./patches/hip-deferred-free.patch
   ];
 })

@@ -1,0 +1,44 @@
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -77,8 +77,10 @@
+ #include <atomic>
+ #include <charconv>
+ #include <cinttypes>
++#include <chrono>
+ #include <climits>
+ #include <condition_variable>
++#include <thread>
+ #include <cstddef>
+ #include <cstdint>
+ #include <cfloat>
+@@ -220,6 +222,17 @@
+ static cudaError_t ggml_cuda_device_malloc(void ** ptr, size_t size, int device) {
+     ggml_cuda_set_device(device);
+     cudaError_t err;
++#if defined(GGML_USE_HIP)
++    // hipFree releases memory from a delayed worker thread, so an allocation
++    // issued right after freeing a large buffer can transiently fail with
++    // hipErrorOutOfMemory (see ROCm/hip#3384). Retry briefly to let the
++    // worker thread finish releasing the previous allocation.
++    for (int attempt = 0; ; ++attempt) {
++        if (attempt > 0) {
++            (void) hipGetLastError();
++            std::this_thread::sleep_for(std::chrono::milliseconds(1));
++        }
++#endif // defined(GGML_USE_HIP)
+     if (ggml_cuda_unified_memory_enabled()) {
+         err = cudaMallocManaged(ptr, size);
+ #if defined(GGML_USE_HIP)
+@@ -244,6 +257,12 @@
+     } else {
+         err = cudaMalloc(ptr, size);
+     }
++#if defined(GGML_USE_HIP)
++        if (err != hipErrorOutOfMemory || attempt >= 100) {
++            break;
++        }
++    }
++#endif // defined(GGML_USE_HIP)
+     return err;
+ }
+ 
