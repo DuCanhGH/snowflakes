@@ -31,6 +31,7 @@ final: prev:
     '';
   };
   homa = prev.callPackage ./homa.nix { inherit config specialArgs; };
+  opencode = inputs.nixpkgs-opencode.legacyPackages.${prev.stdenv.hostPlatform.system}.opencode;
   repos = {
     inherit (inputs)
       aerothemeplasma

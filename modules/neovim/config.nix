@@ -2,8 +2,8 @@
   vim = {
     theme = {
       enable = true;
-      name = "catppuccin";
-      style = "mocha";
+      default = "catppuccin";
+      themes.catppuccin.enable = true;
     };
     options = {
       shiftwidth = 4;

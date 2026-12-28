@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-opencode.url = "github:NixOS/nixpkgs/efeb377579cc96b7d59aa55e433d4e99b1470a3a";
     # The `follows` keyword in inputs is used for inheritance.
     # Here, `inputs.nixpkgs` of is kept consistent with the
     # `inputs.nixpkgs` of the current flake,

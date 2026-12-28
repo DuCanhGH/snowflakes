@@ -3,11 +3,11 @@
     "aero-kwin": {
       "flake": false,
       "locked": {
-        "lastModified": 1797765279,
-        "narHash": "sha256-UoYF60MxbGq//fjKEQQIDoNR/fSi7skpmEQg+OIad4o=",
+        "lastModified": 1798565498,
+        "narHash": "sha256-L/t5ra8oXoJ3PaBJ3iNEP/83DBA/YK6Dnmt4wZ4+Oeg=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "632402e7cd9d21b3b06736ec71ad6183cc73887d",
-        "revCount": 80,
+        "rev": "897929ae617f96a1ed1c366e5f20e66ed45a0e10",
+        "revCount": 81,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aeroshell-kwin-components"
       },
@@ -51,11 +51,11 @@
     "aero-workspace": {
       "flake": false,
       "locked": {
-        "lastModified": 1797660462,
+        "lastModified": 1797673593,
         "narHash": "sha256-/k0yDCBWpQ0lZk9/kVyfF6CJhzm6NILJdf1eshuXwkY=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "95b8b7486a6c922dba999bb10280ea7a16ecdd77",
-        "revCount": 29,
+        "rev": "8c5f5bcb49abe03b8156ed8708085f7da48602f6",
+        "revCount": 30,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aeroshell-workspace"
       },
@@ -67,11 +67,11 @@
     "aerothemeplasma": {
       "flake": false,
       "locked": {
-        "lastModified": 1797766975,
-        "narHash": "sha256-pOI6HB9xXFnyYNTrrZBedOSH1IkEKjZHYc93dyTHyVI=",
+        "lastModified": 1798483617,
+        "narHash": "sha256-/n/phA6fZb3iWNwCDSywfrq1+IQq5Msr6G63Fg5YEOg=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "9c5af156fa0cbca465fe2d8e7c590af5c8f83a46",
-        "revCount": 781,
+        "rev": "f402c32667a84938ec776297f11a6a0cdcda57a6",
+        "revCount": 782,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aerothemeplasma"
       },
@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797138132,
-        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+        "lastModified": 1798411770,
+        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
         "type": "github"
       },
       "original": {
@@ -236,11 +236,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797294600,
-        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
+        "lastModified": 1798434492,
+        "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+        "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
         "type": "github"
       },
       "original": {
@@ -252,15 +252,31 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798271609,
+        "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs-opencode": {
+      "locked": {
+        "lastModified": 1797581531,
+        "narHash": "sha256-CrldVb/cEFWkBY8SsXQwCgO7yTITufLrs8BF9GC+ccg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "efeb377579cc96b7d59aa55e433d4e99b1470a3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "efeb377579cc96b7d59aa55e433d4e99b1470a3a",
+        "type": "github"
       }
     },
     "nvf": {
@@ -272,11 +288,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797273963,
-        "narHash": "sha256-3Dmidua2s9TIK3s3KPqgClEgpk2yxJX/3nDbtM+xq3o=",
+        "lastModified": 1798392053,
+        "narHash": "sha256-ymuXf17TIk0b+JUAj6qxiD42R4ledBO60tS54ZoxWz8=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "d9a575fc2465ee278242cc1a426a9bddb46cd66c",
+        "rev": "9eaf345dcd2cea0cdc7d56112d145e84427e7ac6",
         "type": "github"
       },
       "original": {
@@ -391,6 +407,7 @@
         "lanzaboote": "lanzaboote",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-opencode": "nixpkgs-opencode",
         "nvf": "nvf",
         "pi-extensions": "pi-extensions",
         "plasma-manager": "plasma-manager",
