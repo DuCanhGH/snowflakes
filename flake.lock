@@ -67,11 +67,11 @@
     "aerothemeplasma": {
       "flake": false,
       "locked": {
-        "lastModified": 1798483617,
-        "narHash": "sha256-/n/phA6fZb3iWNwCDSywfrq1+IQq5Msr6G63Fg5YEOg=",
+        "lastModified": 1798633758,
+        "narHash": "sha256-Cj8ShEUcB8FQvY7r3uNpzSYYq4bhWJqpgH3yMw8mcxQ=",
         "ref": "refs/heads/Plasma/6.8",
-        "rev": "f402c32667a84938ec776297f11a6a0cdcda57a6",
-        "revCount": 782,
+        "rev": "9c181fe35b181168560319d1d57b1e3d83ff51a2",
+        "revCount": 783,
         "type": "git",
         "url": "ssh://git@github.com/rustussy/aerothemeplasma"
       },

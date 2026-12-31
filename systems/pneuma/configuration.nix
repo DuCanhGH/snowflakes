@@ -10,9 +10,7 @@
   ...
 }:
 let
-  llama-cpp = pkgs.homa.callPackage ./llama-cpp/package.nix { };
-  llama-models = pkgs.homa.callPackage ./llama-cpp/models { };
-  llama-misc = pkgs.homa.callPackage "${repoPath}/modules/nixos/llama.nix" { };
+  basalt = pkgs.homa.callPackage ./basalt/package.nix { };
 in
 {
   imports = [
@@ -50,7 +48,7 @@ in
 
   networking.hostName = "pneuma"; # Define your hostname.
 
-  environment.systemPackages = [ llama-cpp ];
+  environment.systemPackages = [ basalt ];
 
   nixpkgs.config.cudaCapabilities = [ "8.9" ];
 
@@ -72,18 +70,6 @@ in
     };
   };
 
-  services.llama-cpp = {
-    enable = true;
-    package = llama-cpp;
-    settings.cors-origins = "localhost";
-    settings.ui-mcp-proxy = true;
-    settings.mcp-servers-config = llama-misc.mcp;
-    settings.models-max = 1;
-    settings.models-preset =
-      (pkgs.formats.ini { }).generate "models-preset.ini"
-        llama-models.models-preset;
-  };
-
   services.udev.extraHwdb = ''
     evdev:input:b0003v0B05p19B6e0110*
       KEYBOARD_KEY_700e2=space
@@ -94,7 +80,6 @@ in
     programs.opencode.enable = true;
     programs.pi-coding-agent = {
       enable = true;
-      models.providers."llama.cpp".models = llama-models.pi;
     };
   };
 
