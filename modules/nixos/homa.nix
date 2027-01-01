@@ -100,7 +100,13 @@ in
       name: params:
       let
         preset = models-preset.${name};
-        ctx = preset."fit-ctx" or preset."fitc" or preset."ctx-size" or preset.c or 0;
+        ctx =
+          preset."fit-ctx"
+          or preset."fitc"
+          or preset."ctx-size"
+          or preset.c
+          or preset."max-context"
+          or 0;
       in
       params
       // {

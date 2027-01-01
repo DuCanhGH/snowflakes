@@ -44,8 +44,8 @@ in
     };
     settings = {
       theme = "dark";
-      defaultProvider = "llama.cpp";
-      defaultModel = "Qwen/Qwen4-35B-A3B";
+      defaultProvider = lib.mkDefault "llama.cpp";
+      defaultModel = lib.mkDefault "Qwen/Qwen4-35B-A3B";
       defaultThinkingLevel = "xhigh";
       extensions = [
         "${pi-extensions}/packages/sandbox"

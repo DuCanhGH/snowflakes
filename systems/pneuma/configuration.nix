@@ -11,6 +11,7 @@
 }:
 let
   basalt = pkgs.homa.callPackage ./basalt/package.nix { };
+  basalt-models = pkgs.homa.callPackage ./basalt/models { };
 in
 {
   imports = [
@@ -50,8 +51,6 @@ in
 
   environment.systemPackages = [ basalt ];
 
-  nixpkgs.config.cudaCapabilities = [ "8.9" ];
-
   services.aero = {
     plymouth.delay = 5;
     video-wallpaper.enable = true;
@@ -70,6 +69,20 @@ in
     };
   };
 
+  services.basalt = {
+    enable = true;
+    package = basalt;
+    settings = {
+      version = 2;
+      server = {
+        host = "127.0.0.1";
+        port = 6768;
+        cors-origin = [ "http://localhost" ];
+      };
+      models = basalt-models.presets;
+    };
+  };
+
   services.udev.extraHwdb = ''
     evdev:input:b0003v0B05p19B6e0110*
       KEYBOARD_KEY_700e2=space
@@ -80,6 +93,16 @@ in
     programs.opencode.enable = true;
     programs.pi-coding-agent = {
       enable = true;
+      models.providers."basalt" = {
+        baseUrl = "http://127.0.0.1:6768/v1";
+        api = "openai-completions";
+        apiKey = "none";
+        models = basalt-models.pi;
+      };
+      settings = {
+        defaultProvider = "basalt";
+        defaultModel = "Qwen4-35B-A3B";
+      };
     };
   };
 

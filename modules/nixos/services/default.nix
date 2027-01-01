@@ -6,6 +6,10 @@
   ...
 }:
 {
+  imports = [
+    ./basalt.nix
+  ];
+
   options.services.amdgpu.enable = lib.mkEnableOption "Set AMD iGPU as primary";
 
   config = {
